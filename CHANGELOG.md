@@ -4,6 +4,21 @@ Newest first. Each version's section here becomes its GitHub release notes,
 so link with full URLs: relative links break on the release page.
 Model refreshes follow [docs/MONTHLY_UPDATE.md](https://github.com/Royc4515/Aside/blob/main/docs/MONTHLY_UPDATE.md).
 
+## 1.1.9 - 2026-12-01 · Monthly model refresh
+
+### Changed
+
+- **OpenAI.** The picker now offers GPT-6.2 Sol and GPT-6.2 Astra in place of
+  GPT-6.1 Sol and GPT-6 Astra. Both reject `reasoning_effort: none`, so they
+  stay on `low`. The default (GPT-6 Luna) is unchanged, and the old ids keep
+  working as custom models.
+- Catalog re-verified for 2026-12 against the
+  [Claude](https://platform.claude.com/docs/en/about-claude/models/overview),
+  [OpenAI](https://developers.openai.com/api/docs/models),
+  [Gemini](https://aistudio.google.com/docs/models),
+  [xAI](https://docs.grok.com/developers/models) and
+  [Groq](https://console.groq.com/docs/deprecations) model pages.
+
 ## 1.1.8 - 2026-11-25 · Author credit in settings
 
 ### Added

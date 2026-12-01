@@ -37,7 +37,7 @@
  * Bump it on every monthly update, even when nothing changed: the landing
  * page's "Updated <month>" badge is generated from it (scripts/build-site.mjs).
  */
-const CATALOG_VERIFIED = '2026-11';
+const CATALOG_VERIFIED = '2026-12';
 
 const PROVIDER_MODELS = {
   claude: {
@@ -55,12 +55,12 @@ const PROVIDER_MODELS = {
   openai: {
     default: 'gpt-6-luna',
     // GPT-6 models reason by default (`medium`); pin lighter effort for a
-    // snappy sidebar. Astra's minimum is `low`.
+    // snappy sidebar. Sol and Astra reject `none`, so their minimum is `low`.
     options: [
       { id: 'gpt-6-luna',    label: 'GPT-6 Luna',    effort: 'none' },
       { id: 'gpt-6.1-terra', label: 'GPT-6.1 Terra', effort: 'none' },
-      { id: 'gpt-6.1-sol',   label: 'GPT-6.1 Sol',   effort: 'low' },
-      { id: 'gpt-6-astra',   label: 'GPT-6 Astra',   effort: 'low' },
+      { id: 'gpt-6.2-sol',   label: 'GPT-6.2 Sol',   effort: 'low' },
+      { id: 'gpt-6.2-astra', label: 'GPT-6.2 Astra', effort: 'low' },
     ],
   },
   gemini: {
