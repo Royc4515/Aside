@@ -187,7 +187,7 @@
   <!-- jsonld:end -->
 
   <link rel="stylesheet" href="tokens.css?v=1.1.5.8">
-  <link rel="stylesheet" href="assets/styles.css?v=1.1.5.9">
+  <link rel="stylesheet" href="assets/styles.css?v=1.1.6.0">
   <script>
     // Apply stored theme before paint to avoid flash.
     try {
@@ -255,9 +255,31 @@
           <p class="hero-meta" data-i18n="hero.meta">Free · Open source · BYOK</p>
         </div>
         <div class="hero-art">
-          <!-- One screenshot per language; styles.css shows the one that matches <html lang>. -->
-          <picture class="shot-pic shot-en"><source type="image/webp" srcset="assets/img/shot-answer-1x.webp 452w, assets/img/shot-answer-2x.webp 904w" sizes="(max-width: 880px) 300px, 380px"><img src="assets/img/shot-answer-1x.png" alt="Aside sidebar summarizing an article with Claude Sonnet 5.5" data-i18n-attr="alt:hero.shot_alt" width="452" height="802" loading="eager" decoding="async"></picture>
-          <picture class="shot-pic shot-he"><source type="image/webp" srcset="assets/img/shot-answer-he-1x.webp 452w, assets/img/shot-answer-he-2x.webp 904w" sizes="(max-width: 880px) 300px, 380px"><img src="assets/img/shot-answer-he-1x.png" alt="Aside sidebar summarizing an article with Claude Sonnet 5.5" data-i18n-attr="alt:hero.shot_alt" width="452" height="802" loading="lazy" decoding="async"></picture>
+          <!-- Depth stage (assets/hero.js): a page, the sidebar docked over it, and the providers
+               in front. On load the sidebar slides in and the page steps aside; after that the
+               three planes drift at different depths with the pointer and on scroll. -->
+          <div class="hero-stage">
+            <div class="hx hx-page" aria-hidden="true">
+              <div class="hx-bar"><span class="hx-dots"><i></i><i></i><i></i></span><span class="hx-url" dir="ltr">fieldnotes.blog</span></div>
+              <div class="hx-doc">
+                <span class="hx-kicker" data-i18n="hero.page_kicker">Essay</span>
+                <span class="hx-title" data-i18n="hero.page_title">AI is moving into the page</span>
+                <span class="hx-by" data-i18n="hero.page_by">8 min read</span>
+                <i class="hx-l"></i><i class="hx-l"></i><i class="hx-l on"></i><i class="hx-l on short"></i>
+                <i class="hx-l gap"></i><i class="hx-l"></i><i class="hx-l on"></i><i class="hx-l short"></i>
+                <i class="hx-l gap"></i><i class="hx-l"></i><i class="hx-l"></i><i class="hx-l short"></i>
+              </div>
+            </div>
+            <div class="hx hx-side">
+              <!-- One screenshot per language; styles.css shows the one that matches <html lang>. -->
+              <picture class="shot-pic shot-en"><source type="image/webp" srcset="assets/img/shot-answer-1x.webp 452w, assets/img/shot-answer-2x.webp 904w" sizes="(max-width: 880px) 300px, 350px"><img src="assets/img/shot-answer-1x.png" alt="Aside sidebar summarizing an article with Claude Sonnet 5.5" data-i18n-attr="alt:hero.shot_alt" width="452" height="802" loading="eager" decoding="async"></picture>
+              <picture class="shot-pic shot-he"><source type="image/webp" srcset="assets/img/shot-answer-he-1x.webp 452w, assets/img/shot-answer-he-2x.webp 904w" sizes="(max-width: 880px) 300px, 350px"><img src="assets/img/shot-answer-he-1x.png" alt="Aside sidebar summarizing an article with Claude Sonnet 5.5" data-i18n-attr="alt:hero.shot_alt" width="452" height="802" loading="lazy" decoding="async"></picture>
+            </div>
+            <span class="hx hx-chip" style="--c:var(--p-claude);--i:0" aria-hidden="true">Claude</span>
+            <span class="hx hx-chip" style="--c:var(--p-gpt);--i:1" aria-hidden="true">ChatGPT</span>
+            <span class="hx hx-chip" style="--c:var(--p-gemini);--i:2" aria-hidden="true">Gemini</span>
+            <span class="hx hx-chip" style="--c:var(--p-ollama);--i:3" aria-hidden="true">Ollama</span>
+          </div>
         </div>
       </div>
     </section>
@@ -667,5 +689,6 @@
   <script src="assets/try-models.js?v=1.1.5.8" defer></script>
   <script src="assets/try.js?v=1.1.5.8" defer></script>
   <script src="assets/race.js?v=1.1.5.8" defer></script>
+  <script src="assets/hero.js?v=1.1.6.0" defer></script>
 </body>
 </html>
