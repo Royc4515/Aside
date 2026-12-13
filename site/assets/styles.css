@@ -206,6 +206,97 @@ button, .btn {
   .hero-art { width: min(300px, 100%); }
 }
 
+/* ---------- Hero depth scene (assets/hero.js) ---------- */
+/* One illustration (marketing/hero/) split into sky, far, middle and near layers. Each layer is the
+   same full-frame image size anchored to the bottom, so they line up exactly at rest; hero.js only
+   feeds --sy (how far the hero has scrolled) and each layer drifts down by --k of it, the farthest
+   most. The wordmark sits between the far and middle hills, so scrolling sinks it behind them. */
+.hero {
+  --hs-w: max(100vw, 1100px);          /* rendered width of every layer */
+  --hs-top: #f2ede1;                    /* the sky image's top row, for the band above the image */
+  position: relative; isolation: isolate; overflow: hidden;
+  padding-top: 56px;
+  padding-bottom: calc(var(--hs-w) * .2);
+}
+.hero-scene { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--hs-top); }
+.hs-layer { position: absolute; inset: 0; transform: translate3d(0, calc(var(--sy, 0) * var(--k) * 1px), 0); }
+.hero.is-moving .hs-layer { will-change: transform; }
+.hs-layer > i {
+  position: absolute; inset: 0;
+  background-repeat: no-repeat; background-position: 50% 100%; background-size: var(--hs-w) auto;
+  transition: opacity .9s ease;
+}
+.hs-night { opacity: 0; }
+/* The sky image covers only the bottom of a tall hero; fade its top edge into --hs-top, or the
+   grain and stars end in a visible line. 2.333 is the layers' aspect ratio. */
+.hs-sky > i {
+  --edge: calc(100% - var(--hs-w) / 2.333);
+  -webkit-mask-image: linear-gradient(to bottom, transparent var(--edge), #000 calc(var(--edge) + 160px));
+          mask-image: linear-gradient(to bottom, transparent var(--edge), #000 calc(var(--edge) + 160px));
+}
+/* Phones see the left third, where the cottage stands, instead of the empty middle. */
+@media (max-width: 700px) { .hs-layer > i { background-position: 12% 100%; } }
+/* Hebrew mirrors the page, so the landscape mirrors too and the cottage stays on the text side. */
+[dir="rtl"] .hs-layer > i { transform: scaleX(-1); }
+
+.hs-word span {
+  /* Lined up with the copy column, so the sidebar shot never covers it. */
+  position: absolute; inset-inline-start: max(14px, calc(50vw - 548px));
+  bottom: calc(var(--hs-w) * .152);     /* baseline just under the middle hills' ridge */
+  font: 600 min(calc(var(--hs-w) * .14), 210px)/.8 var(--font-serif);
+  letter-spacing: -.04em; white-space: nowrap;
+  /* Softer than the accent, so the one terracotta thing in the hero stays the Try button. */
+  color: color-mix(in oklab, var(--accent) 62%, #f2ede1);
+}
+
+/* Once the sidebar shot stacks under the copy it covers most of the word, so phones skip it. */
+@media (max-width: 880px) { .hs-word { display: none; } }
+
+/* The copy floats a little slower than the page, so it reads as the nearest plane. */
+.hero-copy { transform: translate3d(0, calc(var(--sy, 0) * .12px), 0); }
+
+.hs-sky .hs-day { background-image: url(img/hero/day-sky-1200.webp); }
+.hs-sky .hs-night { background-image: url(img/hero/night-sky-1200.webp); }
+.hs-far .hs-day { background-image: url(img/hero/day-far-1200.webp); }
+.hs-far .hs-night { background-image: url(img/hero/night-far-1200.webp); }
+.hs-mid .hs-day { background-image: url(img/hero/day-mid-1200.webp); }
+.hs-mid .hs-night { background-image: url(img/hero/night-mid-1200.webp); }
+.hs-near .hs-day { background-image: url(img/hero/day-near-1200.webp); }
+.hs-near .hs-night { background-image: url(img/hero/night-near-1200.webp); }
+@media (min-width: 1201px), (min-width: 700px) and (min-resolution: 1.5dppx) {
+  .hs-sky .hs-day { background-image: url(img/hero/day-sky-2400.webp); }
+  .hs-sky .hs-night { background-image: url(img/hero/night-sky-2400.webp); }
+  .hs-far .hs-day { background-image: url(img/hero/day-far-2400.webp); }
+  .hs-far .hs-night { background-image: url(img/hero/night-far-2400.webp); }
+  .hs-mid .hs-day { background-image: url(img/hero/day-mid-2400.webp); }
+  .hs-mid .hs-night { background-image: url(img/hero/night-mid-2400.webp); }
+  .hs-near .hs-day { background-image: url(img/hero/day-near-2400.webp); }
+  .hs-near .hs-night { background-image: url(img/hero/night-near-2400.webp); }
+}
+
+/* Only the active theme's set downloads at first; hero.js adds .hs-warm once the page has loaded,
+   which fetches the other set so the theme toggle can fade between them (the lamp comes on). */
+:root[data-theme="dark"] .hero-scene:not(.hs-warm) .hs-day,
+:root[data-theme="light"] .hero-scene:not(.hs-warm) .hs-night { background-image: none; }
+:root[data-theme="dark"] .hs-night { opacity: 1; }
+:root[data-theme="dark"] .hs-day { opacity: 0; }
+:root[data-theme="dark"] .hero { --hs-top: #25261f; }
+:root[data-theme="dark"] .hs-word span { color: color-mix(in oklab, var(--accent) 55%, #3a2c33); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hero-scene:not(.hs-warm) .hs-day { background-image: none; }
+  :root:not([data-theme="light"]) .hs-night { opacity: 1; }
+  :root:not([data-theme="light"]) .hs-day { opacity: 0; }
+  :root:not([data-theme="light"]) .hero { --hs-top: #25261f; }
+  :root:not([data-theme="light"]) .hs-word span { color: color-mix(in oklab, var(--accent) 55%, #3a2c33); }
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .hero-scene:not(.hs-warm) .hs-night { background-image: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hs-layer, .hero-copy { transform: none; }
+  .hs-layer > i { transition: none; }
+}
+
 /* ---------- Sections ---------- */
 section { padding: 88px 0; }
 @media (max-width: 720px) { section { padding: 56px 0; } }
