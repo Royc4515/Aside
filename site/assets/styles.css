@@ -867,6 +867,101 @@ html.try-used .btn-try::after { animation: none; }
   .btn-try::after { animation: none; }
 }
 
+/* ---------- Hero depth stage (assets/hero.js) ---------- */
+/* Three planes, back to front: a web page, the sidebar docked over it, the providers. Sizes are
+   in cqw of the stage, so the whole composition scales as one picture from phone to desktop.
+   Motion has two independent channels: the load-in animates `translate`, while hero.js feeds
+   --mx/--my (pointer, -1..1) and --sy (stage offset from the viewport center, px) into `transform`, scaled per plane by --d
+   (pointer depth, px) and --k (scroll drift). Keeping them on separate properties is what lets
+   the intro finish without freezing the parallax. */
+@media (min-width: 881px) { .hero-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); } }
+.hero-art { width: min(560px, 100%); container-type: inline-size; --sb-w: 62%; --dir: 1; }
+[dir="rtl"] .hero-art { --dir: -1; }
+@media (max-width: 880px) { .hero-art { width: min(440px, 100%); --sb-w: 70%; } }
+.hero-stage { position: relative; aspect-ratio: 560 / 660; }
+.hx {
+  position: absolute;
+  transform: translate3d(calc(var(--mx, 0) * var(--d, 0) * 1px),
+                         calc(var(--my, 0) * var(--d, 0) * 1px - var(--sy, 0) * var(--k, 0) * 1px), 0);
+  transition: transform .6s cubic-bezier(.2, .8, .2, 1);
+}
+
+/* Back: the page being read. Theme colors, so it is a page on this site's own light or dark. */
+.hx-page {
+  --d: 5; --k: -.04;
+  inset-inline-start: 0; top: 12%; width: 82%; height: 70%;
+  border-radius: 3cqw; overflow: hidden;
+  background: var(--bg-elev); border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-lg);
+  animation: hx-page 1.5s cubic-bezier(.3, .7, .2, 1) backwards;
+}
+.hx-bar { height: 8cqw; display: flex; align-items: center; gap: 3cqw; padding: 0 3cqw; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+.hx-dots { display: flex; gap: 1.2cqw; }
+.hx-dots i { width: 1.7cqw; height: 1.7cqw; border-radius: 50%; background: var(--ink-5); }
+.hx-url { height: 4.6cqw; display: flex; align-items: center; padding: 0 2.6cqw; border-radius: 999px; background: var(--bg); font: 500 2.2cqw var(--font-sans); color: var(--ink-3); }
+.hx-doc { padding: 6cqw 5.5cqw; }
+.hx-kicker { display: block; font: 700 1.9cqw var(--font-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+/* Narrow enough to stay clear of the docked sidebar, as a real page reflows beside it. */
+.hx-title { display: block; max-width: 28cqw; margin: 1.6cqw 0 1.4cqw; font: 600 4.4cqw/1.12 var(--font-serif); color: var(--ink); letter-spacing: -.01em; }
+.hx-by { display: block; margin-bottom: 4cqw; font: 500 2.1cqw var(--font-sans); color: var(--ink-4); }
+.hx-l { display: block; height: 1.5cqw; width: 64cqw; margin-bottom: 2.1cqw; border-radius: 1cqw; background: var(--surface-3); }
+.hx-l.short { width: 40cqw; }
+.hx-l.gap { height: 0; margin-bottom: 1.6cqw; }
+/* The passage the summary quotes, highlighted the way the try-it preview marks its sources. */
+.hx-l.on { background: color-mix(in oklab, var(--accent) 38%, var(--surface-3)); }
+
+/* Middle: the sidebar, docked to the reading edge. */
+.hx-side { --d: 12; --k: .03; inset-inline-end: 0; top: 2%; width: var(--sb-w); animation: hx-side .9s cubic-bezier(.2, .9, .25, 1.02) .5s backwards; }
+
+/* Front: the providers, nearest to the viewer, so they move the most. */
+.hx-chip {
+  --d: 24; --k: .1;
+  display: inline-flex; align-items: center; gap: 1.6cqw;
+  padding: 1.5cqw 2.8cqw 1.5cqw 2.2cqw; border-radius: 999px;
+  background: var(--bg-elev); border: 1px solid var(--line);
+  box-shadow: 0 10px 28px -8px rgba(20, 18, 14, .28), var(--shadow-sm);
+  font: 600 2.5cqw var(--font-sans); color: var(--ink); white-space: nowrap;
+  animation: hx-chip .55s cubic-bezier(.2, 1.4, .4, 1) calc(1.15s + var(--i) * .09s) backwards;
+}
+.hx-chip::before { content: ""; width: 1.7cqw; height: 1.7cqw; border-radius: 50%; background: var(--c); }
+.hx-chip:nth-of-type(1) { inset-inline-start: 4%; top: 3.5%; --d: 20; }
+.hx-chip:nth-of-type(2) { inset-inline-start: -5%; top: 58%; --d: 30; --k: .14; }
+.hx-chip:nth-of-type(3) { inset-inline-start: 8%; top: 86%; --d: 26; --k: .12; }
+.hx-chip:nth-of-type(4) { inset-inline-start: 22%; top: 93.5%; --d: 18; --k: .08; }
+/* Phones: too narrow to read a page beside the sidebar, so the page's headline sits above it
+   instead and the providers line the free edge, clear of the "Try it live" cue. */
+@media (max-width: 880px) {
+  .hero-stage { aspect-ratio: 100 / 160; }
+  .hx-page { top: 0; width: 88%; height: 48%; }
+  .hx-title { max-width: none; }
+  .hx-side { top: 19%; }
+  .hx-chip { font-size: 3.6cqw; padding: 2cqw 3.6cqw 2cqw 3cqw; gap: 2cqw; }
+  .hx-chip::before { width: 2.4cqw; height: 2.4cqw; }
+  .hx-chip:nth-of-type(1) { inset-inline-start: auto; inset-inline-end: 2%; top: 13%; }
+  .hx-chip:nth-of-type(2) { inset-inline-start: -2%; top: 38%; }
+  .hx-chip:nth-of-type(3) { inset-inline-start: 1%; top: 52%; }
+  .hx-chip:nth-of-type(4) { inset-inline-start: -1%; top: 66%; }
+}
+
+/* The page fades in where the sidebar will land, then steps aside as the sidebar arrives. */
+@keyframes hx-page {
+  0%   { opacity: 0; translate: calc(var(--dir) * 10%) 2%; }
+  35%  { opacity: 1; translate: calc(var(--dir) * 10%) 0; }
+}
+@keyframes hx-side { from { opacity: 0; translate: calc(var(--dir) * 26%) 0; } }
+@keyframes hx-chip { from { opacity: 0; translate: 0 40%; scale: .8; } }
+
+/* The "Try it live" cue centers on the sidebar, not on the whole stage. */
+.hero-art .hero-art-cue { left: auto; inset-inline-end: calc(var(--sb-w) / 2); bottom: 8cqw; transform: translateX(calc(var(--dir) * 50%)); }
+.hero-art.is-try:hover .hero-art-cue { transform: translateX(calc(var(--dir) * 50%)) scale(1.05); }
+/* The glow sits behind the sidebar, not the page. */
+.hero-art::before { inset: 4% -10% 0 30%; }
+[dir="rtl"] .hero-art::before { inset: 4% 30% 0 -10%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hx { transform: none; transition: none; animation: none; }
+}
+
 /* ---------- The race (assets/race.js) ---------- */
 .race { padding: 90px 0 70px; }
 .race-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 44px; }
